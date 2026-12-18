@@ -1,0 +1,2020 @@
+{
+  "manifest": {
+    "experiment_id": "m6b-baseline-eval",
+    "timestamp_utc": "2026-12-04T03:26:00.924207Z",
+    "dataset_name": "CIC-IDS2017-Synthetic-Schema-Fixture",
+    "dataset_version": "m6b-synthetic-validation-v1.0",
+    "dataset_kind": "synthetic_cic_ids2017_schema_validation",
+    "dataset_file_hashes": {
+      "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": "9a07ccb618e663738291dc1de45161d78628479c1d688e4eb181bd23a89bcfa4",
+      "Thursday-WorkingHours-WebPortScan.pcap_ISCX.csv": "6b2b6764ca100fc584f7363d51f2c9b3eee85a9f9ff14cd4b48a340fa0353e44",
+      "Tuesday-WorkingHours-BruteForce.pcap_ISCX.csv": "77c97812b2b222152cfa8e05524836c1664a2446bda0c981654400b2cf74502c",
+      "Wednesday-WorkingHours-DoS.pcap_ISCX.csv": "358dce784300c75ba5e2ab5ea02622130ed48d7e7b1be1958f2f887f481fe4eb"
+    },
+    "split_config": {
+      "strategy": "capture_file_aware",
+      "train_ratio": 0.2,
+      "tuning_ratio": 0.2,
+      "eval_ratio": 0.6,
+      "random_seed": 42,
+      "group_by_flow_key": true
+    },
+    "random_seed": 42,
+    "provider_config": {
+      "ollama_enabled": false,
+      "ollama_base_url": "http://localhost:11434",
+      "chroma_enabled": false,
+      "neo4j_enabled": false,
+      "kafka_enabled": false,
+      "containment_mode": "simulation"
+    },
+    "model_names": {
+      "triage": "fake/mistral:7b",
+      "enrichment": "fake/qwen2.5:14b",
+      "narrative": "fake/gemma3:27b"
+    },
+    "prompt_and_schema_version": "resilinet-m5b-prompts-v1.0",
+    "evaluation_config": {
+      "max_bfs_depth": 3,
+      "max_dfs_depth": 4,
+      "max_path_results": 15,
+      "max_hallucination_rate": 0.05,
+      "max_regeneration_attempts": 2,
+      "weights": {
+        "asset_importance": 0.3,
+        "network_dependency": 0.25,
+        "service_criticality": 0.25,
+        "operational_impact": 0.2
+      }
+    },
+    "formula_version": "resilinet-baseline-v1.0",
+    "policy_version": "resilinet-containment-policy-v1.0",
+    "software_version": "0.1.0",
+    "git_commit": "unavailable",
+    "evaluated_samples_count": 8,
+    "excluded_samples_count": 3,
+    "warnings": [
+      "SYNTHETIC HARNESS VALIDATION ONLY: Real CIC-IDS2017 CSV files are absent in this workspace. Results validate harness correctness, not empirical intrusion detection performance on the real CIC-IDS2017 dataset.",
+      "LangGraph profile: NOT EXECUTED (Optional dependency 'langgraph' is not installed (No module named 'langgraph'). Install extra 'resilinet-soc[ai]' to enable native StateGraph verification.)",
+      "Ollama profile: NOT EXECUTED (Live Ollama profile skipped (disabled in config): Daemon unreachable at http://localhost:11434/api/tags (ConnectTimeout).)"
+    ],
+    "failed_or_excluded_cases": [
+      {
+        "row_index": 5,
+        "capture_file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+        "raw_source_record_id": "192.168.10.50-10.0.1.50-51001-80-6",
+        "reason_code": "DUPLICATE_ROW",
+        "reason_detail": "Duplicate Flow ID '192.168.10.50-10.0.1.50-51001-80-6'.",
+        "raw_label_if_present": "DDoS"
+      },
+      {
+        "row_index": 6,
+        "capture_file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+        "raw_source_record_id": "192.168.10.99-10.0.1.50-59999-80-6",
+        "reason_code": "INVALID_NUMERIC_METRIC",
+        "reason_detail": "Non-finite or negative metric 'flow bytes/s= NaN'.",
+        "raw_label_if_present": "BENIGN"
+      },
+      {
+        "row_index": 14,
+        "capture_file": "Tuesday-WorkingHours-BruteForce.pcap_ISCX.csv",
+        "raw_source_record_id": "192.168.10.88-10.0.1.50-44299-22-6",
+        "reason_code": "MISSING_LABEL",
+        "reason_detail": "Required 'Label' column is missing or empty.",
+        "raw_label_if_present": null
+      }
+    ]
+  },
+  "dataset_validation": {
+    "dataset_name": "CIC-IDS2017-Synthetic-Schema-Fixture",
+    "dataset_version": "m6b-synthetic-validation-v1.0",
+    "dataset_kind": "synthetic_cic_ids2017_schema_validation",
+    "source_file_sha256s": {
+      "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": "9a07ccb618e663738291dc1de45161d78628479c1d688e4eb181bd23a89bcfa4",
+      "Thursday-WorkingHours-WebPortScan.pcap_ISCX.csv": "6b2b6764ca100fc584f7363d51f2c9b3eee85a9f9ff14cd4b48a340fa0353e44",
+      "Tuesday-WorkingHours-BruteForce.pcap_ISCX.csv": "77c97812b2b222152cfa8e05524836c1664a2446bda0c981654400b2cf74502c",
+      "Wednesday-WorkingHours-DoS.pcap_ISCX.csv": "358dce784300c75ba5e2ab5ea02622130ed48d7e7b1be1958f2f887f481fe4eb"
+    },
+    "total_rows_seen": 18,
+    "valid_rows_count": 15,
+    "excluded_rows_count": 3,
+    "benign_count": 6,
+    "attack_count": 9,
+    "class_distribution": {
+      "BENIGN": 6,
+      "Bot": 1,
+      "DDoS": 2,
+      "DoS GoldenEye": 1,
+      "DoS Hulk": 1,
+      "FTP-Patator": 1,
+      "PortScan": 1,
+      "SSH-Patator": 1,
+      "Web Attack - Brute Force": 1
+    },
+    "capture_files_seen": [
+      "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "Thursday-WorkingHours-WebPortScan.pcap_ISCX.csv",
+      "Tuesday-WorkingHours-BruteForce.pcap_ISCX.csv",
+      "Wednesday-WorkingHours-DoS.pcap_ISCX.csv"
+    ],
+    "exclusion_reason_counts": {
+      "DUPLICATE_ROW": 1,
+      "INVALID_NUMERIC_METRIC": 1,
+      "MISSING_LABEL": 1
+    },
+    "excluded_samples": [
+      {
+        "row_index": 5,
+        "capture_file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+        "raw_source_record_id": "192.168.10.50-10.0.1.50-51001-80-6",
+        "reason_code": "DUPLICATE_ROW",
+        "reason_detail": "Duplicate Flow ID '192.168.10.50-10.0.1.50-51001-80-6'.",
+        "raw_label_if_present": "DDoS"
+      },
+      {
+        "row_index": 6,
+        "capture_file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+        "raw_source_record_id": "192.168.10.99-10.0.1.50-59999-80-6",
+        "reason_code": "INVALID_NUMERIC_METRIC",
+        "reason_detail": "Non-finite or negative metric 'flow bytes/s= NaN'.",
+        "raw_label_if_present": "BENIGN"
+      },
+      {
+        "row_index": 14,
+        "capture_file": "Tuesday-WorkingHours-BruteForce.pcap_ISCX.csv",
+        "raw_source_record_id": "192.168.10.88-10.0.1.50-44299-22-6",
+        "reason_code": "MISSING_LABEL",
+        "reason_detail": "Required 'Label' column is missing or empty.",
+        "raw_label_if_present": null
+      }
+    ],
+    "label_normalization_rules": {
+      "benign": "normalized_class=Benign, reference_severity=info",
+      "portscan": "normalized_class=PortScan, reference_severity=medium",
+      "ftp-patator": "normalized_class=BruteForce, reference_severity=medium",
+      "ssh-patator": "normalized_class=BruteForce, reference_severity=medium",
+      "dos slowloris": "normalized_class=DoS, reference_severity=high",
+      "dos slowhttptest": "normalized_class=DoS, reference_severity=high",
+      "dos hulk": "normalized_class=DoS, reference_severity=high",
+      "dos goldeneye": "normalized_class=DoS, reference_severity=high",
+      "ddos": "normalized_class=DDoS, reference_severity=critical",
+      "bot": "normalized_class=Bot, reference_severity=high",
+      "infiltration": "normalized_class=Infiltration, reference_severity=high",
+      "heartbleed": "normalized_class=Heartbleed, reference_severity=critical",
+      "web attack - brute force": "normalized_class=WebAttack, reference_severity=medium",
+      "web attack - xss": "normalized_class=WebAttack, reference_severity=medium",
+      "web attack - sql injection": "normalized_class=WebAttack, reference_severity=high"
+    },
+    "limitations": [
+      "SYNTHETIC HARNESS VALIDATION ONLY: Real CIC-IDS2017 CSV files are absent in this workspace. Results validate harness correctness, not empirical intrusion detection performance on the real CIC-IDS2017 dataset."
+    ]
+  },
+  "split_manifest": {
+    "config": {
+      "strategy": "capture_file_aware",
+      "train_ratio": 0.2,
+      "tuning_ratio": 0.2,
+      "eval_ratio": 0.6,
+      "random_seed": 42,
+      "group_by_flow_key": true
+    },
+    "strategy_used": "capture_file_aware",
+    "train_ids": [
+      "cic-b5dae9752b6126df",
+      "cic-95092894c10bc015",
+      "cic-8d9f446b73840343"
+    ],
+    "tuning_ids": [
+      "cic-3c2334c2443ee49e",
+      "cic-1b1fb3ffd97d8348",
+      "cic-378a4d631ebef412",
+      "cic-d9e06d2508c52c11"
+    ],
+    "eval_ids": [
+      "cic-90c9778fa714e2bf",
+      "cic-d92519988157c1b7",
+      "cic-1d24958026a98900",
+      "cic-bbe6f40c08196a58",
+      "cic-cd77b73a1f0f28a9",
+      "cic-98c739a4b8678178",
+      "cic-8bb70885cf4eec0f",
+      "cic-8e86bf3156fa2011"
+    ],
+    "group_overlap_count": 0,
+    "model_training_performed": false,
+    "limitations": []
+  },
+  "triage_blinded": {
+    "evaluation_mode": "blinded_telemetry_only",
+    "dataset_kind": "synthetic_cic_ids2017_schema_validation",
+    "evaluated_samples": 8,
+    "evaluable_binary_samples": 8,
+    "ambiguous_prediction_count": 0,
+    "tp": 4,
+    "tn": 0,
+    "fp": 4,
+    "fn": 0,
+    "accuracy": {
+      "value": 0.5,
+      "numerator": 4,
+      "denominator": 8,
+      "formula": "(TP + TN) / evaluable",
+      "display_value": "0.5000"
+    },
+    "precision": {
+      "value": 0.5,
+      "numerator": 4,
+      "denominator": 8,
+      "formula": "TP / (TP + FP)",
+      "display_value": "0.5000"
+    },
+    "recall": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "TP / (TP + FN)",
+      "display_value": "1.0000"
+    },
+    "f1_score": {
+      "value": 0.666667,
+      "numerator": 8,
+      "denominator": 12,
+      "formula": "2*TP / (2*TP + FP + FN)",
+      "display_value": "0.6667"
+    },
+    "benign_f1_score": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 4,
+      "formula": "2*TN / (2*TN + FN + FP)",
+      "display_value": "0.0000"
+    },
+    "binary_macro_f1": {
+      "value": 0.333333,
+      "numerator": 0.666667,
+      "denominator": 2,
+      "formula": "mean(attack_F1, benign_F1)",
+      "display_value": "0.3333"
+    },
+    "macro_f1": {
+      "value": 0.333333,
+      "numerator": 0.666667,
+      "denominator": 2,
+      "formula": "mean(attack_F1, benign_F1)",
+      "display_value": "0.3333"
+    },
+    "multiclass_macro_f1": {
+      "value": 0.0,
+      "numerator": 0.0,
+      "denominator": 3,
+      "formula": "mean(F1 across actual severity classes with support > 0)",
+      "display_value": "0.0000"
+    },
+    "multiclass_macro_f1_class_supports": {
+      "Benign_Info": 4,
+      "Critical_Severity_Attack": 2,
+      "High_Severity_Attack": 2
+    },
+    "class_imbalance_attack_ratio": {
+      "value": 0.5,
+      "numerator": 4,
+      "denominator": 8,
+      "formula": "actual_attacks / evaluated_samples",
+      "display_value": "0.5000"
+    },
+    "per_class_metrics": [
+      {
+        "label": "Benign_Info",
+        "support": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "TP[Benign_Info]/(TP+FP)",
+          "display_value": "N/A"
+        },
+        "recall": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 4,
+          "formula": "TP[Benign_Info]/(TP+FN)",
+          "display_value": "0.0000"
+        },
+        "f1": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 4,
+          "formula": "2*TP[Benign_Info]/(2*TP+FP+FN)",
+          "display_value": "0.0000"
+        }
+      },
+      {
+        "label": "Critical_Severity_Attack",
+        "support": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "TP[Critical_Severity_Attack]/(TP+FP)",
+          "display_value": "N/A"
+        },
+        "recall": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 2,
+          "formula": "TP[Critical_Severity_Attack]/(TP+FN)",
+          "display_value": "0.0000"
+        },
+        "f1": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 2,
+          "formula": "2*TP[Critical_Severity_Attack]/(2*TP+FP+FN)",
+          "display_value": "0.0000"
+        }
+      },
+      {
+        "label": "High_Severity_Attack",
+        "support": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "TP[High_Severity_Attack]/(TP+FP)",
+          "display_value": "N/A"
+        },
+        "recall": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 2,
+          "formula": "TP[High_Severity_Attack]/(TP+FN)",
+          "display_value": "0.0000"
+        },
+        "f1": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 2,
+          "formula": "2*TP[High_Severity_Attack]/(2*TP+FP+FN)",
+          "display_value": "0.0000"
+        }
+      },
+      {
+        "label": "Medium_Severity_Attack",
+        "support": 0,
+        "tp": 0,
+        "fp": 8,
+        "fn": 0,
+        "precision": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 8,
+          "formula": "TP[Medium_Severity_Attack]/(TP+FP)",
+          "display_value": "0.0000"
+        },
+        "recall": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "TP[Medium_Severity_Attack]/(TP+FN)",
+          "display_value": "N/A"
+        },
+        "f1": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 8,
+          "formula": "2*TP[Medium_Severity_Attack]/(2*TP+FP+FN)",
+          "display_value": "0.0000"
+        }
+      }
+    ],
+    "multiclass_confusion_matrix": {
+      "Benign_Info": {
+        "Benign_Info": 0,
+        "Critical_Severity_Attack": 0,
+        "High_Severity_Attack": 0,
+        "Medium_Severity_Attack": 4
+      },
+      "Critical_Severity_Attack": {
+        "Benign_Info": 0,
+        "Critical_Severity_Attack": 0,
+        "High_Severity_Attack": 0,
+        "Medium_Severity_Attack": 2
+      },
+      "High_Severity_Attack": {
+        "Benign_Info": 0,
+        "Critical_Severity_Attack": 0,
+        "High_Severity_Attack": 0,
+        "Medium_Severity_Attack": 2
+      },
+      "Medium_Severity_Attack": {
+        "Benign_Info": 0,
+        "Critical_Severity_Attack": 0,
+        "High_Severity_Attack": 0,
+        "Medium_Severity_Attack": 0
+      }
+    },
+    "raw_confidence_summary": {
+      "mean": 0.86,
+      "min": 0.86,
+      "max": 0.86
+    },
+    "confidence_calibration_note": "Raw LLM confidence values are self-reported ordinal scores in [0, 1] and MUST NOT be equated with statistically calibrated attack probabilities.",
+    "limitations": [
+      "DetectionTriageAgent outputs SeverityLevel enum (info/low/medium/high/critical) rather than discrete CIC-IDS2017 attack strings; multiclass evaluation groups classes by expected severity tier.",
+      "Blinded telemetry mode isolates ground-truth labels and feeds neutral severity 'medium' / alert_type 'Network Flow Observation'. DeterministicFakeLlmClient does not inspect raw packet statistics and therefore emits its non-benign default."
+    ],
+    "outcomes": [
+      {
+        "sample_id": "cic-cd77b73a1f0f28a9",
+        "evaluation_mode": "blinded_telemetry_only",
+        "actual_is_attack": true,
+        "actual_class": "Critical_Severity_Attack",
+        "predicted_is_attack": true,
+        "predicted_class": "Medium_Severity_Attack",
+        "predicted_severity": "medium",
+        "raw_confidence": 0.86,
+        "accepted_hypotheses": 2,
+        "total_hypotheses": 2,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": true,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 48.744
+      },
+      {
+        "sample_id": "cic-98c739a4b8678178",
+        "evaluation_mode": "blinded_telemetry_only",
+        "actual_is_attack": true,
+        "actual_class": "Critical_Severity_Attack",
+        "predicted_is_attack": true,
+        "predicted_class": "Medium_Severity_Attack",
+        "predicted_severity": "medium",
+        "raw_confidence": 0.86,
+        "accepted_hypotheses": 2,
+        "total_hypotheses": 2,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": true,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 14.5712
+      },
+      {
+        "sample_id": "cic-8bb70885cf4eec0f",
+        "evaluation_mode": "blinded_telemetry_only",
+        "actual_is_attack": false,
+        "actual_class": "Benign_Info",
+        "predicted_is_attack": true,
+        "predicted_class": "Medium_Severity_Attack",
+        "predicted_severity": "medium",
+        "raw_confidence": 0.86,
+        "accepted_hypotheses": 2,
+        "total_hypotheses": 2,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": true,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 12.7466
+      },
+      {
+        "sample_id": "cic-8e86bf3156fa2011",
+        "evaluation_mode": "blinded_telemetry_only",
+        "actual_is_attack": false,
+        "actual_class": "Benign_Info",
+        "predicted_is_attack": true,
+        "predicted_class": "Medium_Severity_Attack",
+        "predicted_severity": "medium",
+        "raw_confidence": 0.86,
+        "accepted_hypotheses": 2,
+        "total_hypotheses": 2,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": true,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 12.8973
+      },
+      {
+        "sample_id": "cic-90c9778fa714e2bf",
+        "evaluation_mode": "blinded_telemetry_only",
+        "actual_is_attack": true,
+        "actual_class": "High_Severity_Attack",
+        "predicted_is_attack": true,
+        "predicted_class": "Medium_Severity_Attack",
+        "predicted_severity": "medium",
+        "raw_confidence": 0.86,
+        "accepted_hypotheses": 2,
+        "total_hypotheses": 2,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": true,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 13.4023
+      },
+      {
+        "sample_id": "cic-d92519988157c1b7",
+        "evaluation_mode": "blinded_telemetry_only",
+        "actual_is_attack": true,
+        "actual_class": "High_Severity_Attack",
+        "predicted_is_attack": true,
+        "predicted_class": "Medium_Severity_Attack",
+        "predicted_severity": "medium",
+        "raw_confidence": 0.86,
+        "accepted_hypotheses": 2,
+        "total_hypotheses": 2,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": true,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 13.1086
+      },
+      {
+        "sample_id": "cic-1d24958026a98900",
+        "evaluation_mode": "blinded_telemetry_only",
+        "actual_is_attack": false,
+        "actual_class": "Benign_Info",
+        "predicted_is_attack": true,
+        "predicted_class": "Medium_Severity_Attack",
+        "predicted_severity": "medium",
+        "raw_confidence": 0.86,
+        "accepted_hypotheses": 2,
+        "total_hypotheses": 2,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": true,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 13.629
+      },
+      {
+        "sample_id": "cic-bbe6f40c08196a58",
+        "evaluation_mode": "blinded_telemetry_only",
+        "actual_is_attack": false,
+        "actual_class": "Benign_Info",
+        "predicted_is_attack": true,
+        "predicted_class": "Medium_Severity_Attack",
+        "predicted_severity": "medium",
+        "raw_confidence": 0.86,
+        "accepted_hypotheses": 2,
+        "total_hypotheses": 2,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": true,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 13.7662
+      }
+    ]
+  },
+  "triage_ocsf_replay": {
+    "evaluation_mode": "ocsf_replay_labelled",
+    "dataset_kind": "synthetic_cic_ids2017_schema_validation",
+    "evaluated_samples": 8,
+    "evaluable_binary_samples": 8,
+    "ambiguous_prediction_count": 0,
+    "tp": 4,
+    "tn": 4,
+    "fp": 0,
+    "fn": 0,
+    "accuracy": {
+      "value": 1.0,
+      "numerator": 8,
+      "denominator": 8,
+      "formula": "(TP + TN) / evaluable",
+      "display_value": "1.0000"
+    },
+    "precision": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "TP / (TP + FP)",
+      "display_value": "1.0000"
+    },
+    "recall": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "TP / (TP + FN)",
+      "display_value": "1.0000"
+    },
+    "f1_score": {
+      "value": 1.0,
+      "numerator": 8,
+      "denominator": 8,
+      "formula": "2*TP / (2*TP + FP + FN)",
+      "display_value": "1.0000"
+    },
+    "benign_f1_score": {
+      "value": 1.0,
+      "numerator": 8,
+      "denominator": 8,
+      "formula": "2*TN / (2*TN + FN + FP)",
+      "display_value": "1.0000"
+    },
+    "binary_macro_f1": {
+      "value": 1.0,
+      "numerator": 2.0,
+      "denominator": 2,
+      "formula": "mean(attack_F1, benign_F1)",
+      "display_value": "1.0000"
+    },
+    "macro_f1": {
+      "value": 1.0,
+      "numerator": 2.0,
+      "denominator": 2,
+      "formula": "mean(attack_F1, benign_F1)",
+      "display_value": "1.0000"
+    },
+    "multiclass_macro_f1": {
+      "value": 1.0,
+      "numerator": 3.0,
+      "denominator": 3,
+      "formula": "mean(F1 across actual severity classes with support > 0)",
+      "display_value": "1.0000"
+    },
+    "multiclass_macro_f1_class_supports": {
+      "Benign_Info": 4,
+      "Critical_Severity_Attack": 2,
+      "High_Severity_Attack": 2
+    },
+    "class_imbalance_attack_ratio": {
+      "value": 0.5,
+      "numerator": 4,
+      "denominator": 8,
+      "formula": "actual_attacks / evaluated_samples",
+      "display_value": "0.5000"
+    },
+    "per_class_metrics": [
+      {
+        "label": "Benign_Info",
+        "support": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "formula": "TP[Benign_Info]/(TP+FP)",
+          "display_value": "1.0000"
+        },
+        "recall": {
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "formula": "TP[Benign_Info]/(TP+FN)",
+          "display_value": "1.0000"
+        },
+        "f1": {
+          "value": 1.0,
+          "numerator": 8,
+          "denominator": 8,
+          "formula": "2*TP[Benign_Info]/(2*TP+FP+FN)",
+          "display_value": "1.0000"
+        }
+      },
+      {
+        "label": "Critical_Severity_Attack",
+        "support": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "value": 1.0,
+          "numerator": 2,
+          "denominator": 2,
+          "formula": "TP[Critical_Severity_Attack]/(TP+FP)",
+          "display_value": "1.0000"
+        },
+        "recall": {
+          "value": 1.0,
+          "numerator": 2,
+          "denominator": 2,
+          "formula": "TP[Critical_Severity_Attack]/(TP+FN)",
+          "display_value": "1.0000"
+        },
+        "f1": {
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "formula": "2*TP[Critical_Severity_Attack]/(2*TP+FP+FN)",
+          "display_value": "1.0000"
+        }
+      },
+      {
+        "label": "High_Severity_Attack",
+        "support": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "value": 1.0,
+          "numerator": 2,
+          "denominator": 2,
+          "formula": "TP[High_Severity_Attack]/(TP+FP)",
+          "display_value": "1.0000"
+        },
+        "recall": {
+          "value": 1.0,
+          "numerator": 2,
+          "denominator": 2,
+          "formula": "TP[High_Severity_Attack]/(TP+FN)",
+          "display_value": "1.0000"
+        },
+        "f1": {
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "formula": "2*TP[High_Severity_Attack]/(2*TP+FP+FN)",
+          "display_value": "1.0000"
+        }
+      }
+    ],
+    "multiclass_confusion_matrix": {
+      "Benign_Info": {
+        "Benign_Info": 4,
+        "Critical_Severity_Attack": 0,
+        "High_Severity_Attack": 0
+      },
+      "Critical_Severity_Attack": {
+        "Benign_Info": 0,
+        "Critical_Severity_Attack": 2,
+        "High_Severity_Attack": 0
+      },
+      "High_Severity_Attack": {
+        "Benign_Info": 0,
+        "Critical_Severity_Attack": 0,
+        "High_Severity_Attack": 2
+      }
+    },
+    "raw_confidence_summary": {
+      "mean": 0.555,
+      "min": 0.25,
+      "max": 0.86
+    },
+    "confidence_calibration_note": "Raw LLM confidence values are self-reported ordinal scores in [0, 1] and MUST NOT be equated with statistically calibrated attack probabilities.",
+    "limitations": [
+      "DetectionTriageAgent outputs SeverityLevel enum (info/low/medium/high/critical) rather than discrete CIC-IDS2017 attack strings; multiclass evaluation groups classes by expected severity tier.",
+      "PIPELINE COMPATIBILITY REPLAY ONLY: ocsf_replay_labelled retains severity/alert fields mapped from CicIds2017Adapter and MUST NOT be interpreted as blinded detection performance."
+    ],
+    "outcomes": [
+      {
+        "sample_id": "cic-cd77b73a1f0f28a9",
+        "evaluation_mode": "ocsf_replay_labelled",
+        "actual_is_attack": true,
+        "actual_class": "Critical_Severity_Attack",
+        "predicted_is_attack": true,
+        "predicted_class": "Critical_Severity_Attack",
+        "predicted_severity": "critical",
+        "raw_confidence": 0.86,
+        "accepted_hypotheses": 2,
+        "total_hypotheses": 2,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": true,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 0.0
+      },
+      {
+        "sample_id": "cic-98c739a4b8678178",
+        "evaluation_mode": "ocsf_replay_labelled",
+        "actual_is_attack": true,
+        "actual_class": "Critical_Severity_Attack",
+        "predicted_is_attack": true,
+        "predicted_class": "Critical_Severity_Attack",
+        "predicted_severity": "critical",
+        "raw_confidence": 0.86,
+        "accepted_hypotheses": 2,
+        "total_hypotheses": 2,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": true,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 0.0
+      },
+      {
+        "sample_id": "cic-8bb70885cf4eec0f",
+        "evaluation_mode": "ocsf_replay_labelled",
+        "actual_is_attack": false,
+        "actual_class": "Benign_Info",
+        "predicted_is_attack": false,
+        "predicted_class": "Benign_Info",
+        "predicted_severity": "info",
+        "raw_confidence": 0.25,
+        "accepted_hypotheses": 0,
+        "total_hypotheses": 1,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": false,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 0.0
+      },
+      {
+        "sample_id": "cic-8e86bf3156fa2011",
+        "evaluation_mode": "ocsf_replay_labelled",
+        "actual_is_attack": false,
+        "actual_class": "Benign_Info",
+        "predicted_is_attack": false,
+        "predicted_class": "Benign_Info",
+        "predicted_severity": "info",
+        "raw_confidence": 0.25,
+        "accepted_hypotheses": 0,
+        "total_hypotheses": 1,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": false,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 0.0
+      },
+      {
+        "sample_id": "cic-90c9778fa714e2bf",
+        "evaluation_mode": "ocsf_replay_labelled",
+        "actual_is_attack": true,
+        "actual_class": "High_Severity_Attack",
+        "predicted_is_attack": true,
+        "predicted_class": "High_Severity_Attack",
+        "predicted_severity": "high",
+        "raw_confidence": 0.86,
+        "accepted_hypotheses": 2,
+        "total_hypotheses": 2,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": true,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 0.0
+      },
+      {
+        "sample_id": "cic-d92519988157c1b7",
+        "evaluation_mode": "ocsf_replay_labelled",
+        "actual_is_attack": true,
+        "actual_class": "High_Severity_Attack",
+        "predicted_is_attack": true,
+        "predicted_class": "High_Severity_Attack",
+        "predicted_severity": "high",
+        "raw_confidence": 0.86,
+        "accepted_hypotheses": 2,
+        "total_hypotheses": 2,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": true,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 0.0
+      },
+      {
+        "sample_id": "cic-1d24958026a98900",
+        "evaluation_mode": "ocsf_replay_labelled",
+        "actual_is_attack": false,
+        "actual_class": "Benign_Info",
+        "predicted_is_attack": false,
+        "predicted_class": "Benign_Info",
+        "predicted_severity": "info",
+        "raw_confidence": 0.25,
+        "accepted_hypotheses": 0,
+        "total_hypotheses": 1,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": false,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 0.0
+      },
+      {
+        "sample_id": "cic-bbe6f40c08196a58",
+        "evaluation_mode": "ocsf_replay_labelled",
+        "actual_is_attack": false,
+        "actual_class": "Benign_Info",
+        "predicted_is_attack": false,
+        "predicted_class": "Benign_Info",
+        "predicted_severity": "info",
+        "raw_confidence": 0.25,
+        "accepted_hypotheses": 0,
+        "total_hypotheses": 1,
+        "ambiguous_prediction": false,
+        "ambiguity_reason": null,
+        "requires_correlation": false,
+        "model_name": "fake/mistral:7b",
+        "latency_ms": 0.0
+      }
+    ]
+  },
+  "evidence": {
+    "incidents_evaluated": 8,
+    "total_claims_evaluated": 20,
+    "total_citations_evaluated": 20,
+    "total_evidence_items": 43,
+    "evidence_linkage_rate": {
+      "value": 0.8,
+      "numerator": 16,
+      "denominator": 20,
+      "formula": "supported_claims / total_claims",
+      "display_value": "0.8000"
+    },
+    "citation_coverage": {
+      "value": 1.0,
+      "numerator": 20,
+      "denominator": 20,
+      "formula": "(supported_claims + contextual_unverified_claims) / total_claims",
+      "display_value": "1.0000"
+    },
+    "unsupported_claim_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 20,
+      "formula": "unsupported_claims / total_claims",
+      "display_value": "0.0000"
+    },
+    "fabricated_reference_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 20,
+      "formula": "fabricated_or_missing_citations / total_citation_references",
+      "display_value": "0.0000"
+    },
+    "provenance_counts": {
+      "observed_fact": 4,
+      "inferred_correlation": 27,
+      "contextual_knowledge": 12
+    },
+    "provenance_proportions": {
+      "observed_fact": {
+        "value": 0.093023,
+        "numerator": 4,
+        "denominator": 43,
+        "formula": "evidence[observed_fact] / total_evidence_items",
+        "display_value": "0.0930"
+      },
+      "inferred_correlation": {
+        "value": 0.627907,
+        "numerator": 27,
+        "denominator": 43,
+        "formula": "evidence[inferred_correlation] / total_evidence_items",
+        "display_value": "0.6279"
+      },
+      "contextual_knowledge": {
+        "value": 0.27907,
+        "numerator": 12,
+        "denominator": 43,
+        "formula": "evidence[contextual_knowledge] / total_evidence_items",
+        "display_value": "0.2791"
+      }
+    },
+    "citation_tier_counts": {
+      "primary": 4,
+      "secondary": 12,
+      "contextual_observation": 4
+    },
+    "contextual_proof_promotion_violations": 0,
+    "epistemic_note": "Evaluated directly against persisted EvidenceItemORM, EvidenceClaimORM, and EvidenceClaimLinkORM truth. Contextual threat intelligence (mitre/cve/rag) is strictly tracked as contextual_knowledge / contextual_observation and never validated as proof of an observed network event."
+  },
+  "reporting": {
+    "incidents_evaluated": 4,
+    "en_generation_success_rate": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "en_generated / incidents_evaluated",
+      "display_value": "1.0000"
+    },
+    "ml_generation_success_rate": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "ml_generated / incidents_evaluated",
+      "display_value": "1.0000"
+    },
+    "en_validation_pass_rate": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "en_validated / en_generated",
+      "display_value": "1.0000"
+    },
+    "ml_validation_pass_rate": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "ml_validated / ml_generated",
+      "display_value": "1.0000"
+    },
+    "regeneration_frequency": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 4,
+      "formula": "en_reports_with_regeneration / en_generated",
+      "display_value": "0.0000"
+    },
+    "total_en_unsupported_claims": 0,
+    "total_ml_unsupported_claims": 0,
+    "citation_tag_preservation_rate": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "pairs_preserving_citation_tags / linked_bilingual_pairs",
+      "display_value": "1.0000"
+    },
+    "incident_id_preservation_rate": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "pairs_preserving_incident_id / linked_bilingual_pairs",
+      "display_value": "1.0000"
+    },
+    "severity_preservation_rate": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "pairs_preserving_severity / linked_bilingual_pairs",
+      "display_value": "1.0000"
+    },
+    "ip_preservation_rate": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "pairs_preserving_expected_ips / pairs_with_expected_ips",
+      "display_value": "1.0000"
+    },
+    "cve_preservation_rate": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "pairs_preserving_expected_cves / pairs_with_expected_cves",
+      "display_value": "1.0000"
+    },
+    "mitre_preservation_rate": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "pairs_preserving_expected_mitre / pairs_with_expected_mitre",
+      "display_value": "1.0000"
+    },
+    "claim_count_parity_rate": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "pairs_with_matching_claim_count / linked_bilingual_pairs",
+      "display_value": "1.0000"
+    },
+    "ml_script_presence_rate": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "formula": "ml_reports_containing_unicode_malayalam / linked_bilingual_pairs",
+      "display_value": "1.0000"
+    },
+    "semantic_equivalence_status": "NOT EVALUATED",
+    "human_annotation_count": 0,
+    "human_semantic_equivalence_mean": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "formula": "sum(human_semantic_equivalence_score) / annotation_count",
+      "display_value": "N/A"
+    },
+    "semantic_note": "NOT EVALUATED: No human bilingual annotations were supplied. Structural citation and identifier parity DO NOT establish full Malayalam semantic equivalence, and no LLM-as-judge approximation was substituted.",
+    "samples": [
+      {
+        "incident_id": "inc-eval-cic-cd77b73a1f0f28a9",
+        "en_generated": true,
+        "ml_generated": true,
+        "en_validated": true,
+        "ml_validated": true,
+        "en_regeneration_attempts": 0,
+        "ml_translation_attempts": 0,
+        "en_unsupported_claims": 0,
+        "ml_unsupported_claims": 0,
+        "citation_tag_parity": true,
+        "incident_id_preserved": true,
+        "severity_preserved": true,
+        "ip_preserved": true,
+        "cve_preserved": true,
+        "mitre_preserved": true,
+        "claim_count_parity": true,
+        "ml_script_chars_present": true
+      },
+      {
+        "incident_id": "inc-eval-cic-98c739a4b8678178",
+        "en_generated": true,
+        "ml_generated": true,
+        "en_validated": true,
+        "ml_validated": true,
+        "en_regeneration_attempts": 0,
+        "ml_translation_attempts": 0,
+        "en_unsupported_claims": 0,
+        "ml_unsupported_claims": 0,
+        "citation_tag_parity": true,
+        "incident_id_preserved": true,
+        "severity_preserved": true,
+        "ip_preserved": true,
+        "cve_preserved": true,
+        "mitre_preserved": true,
+        "claim_count_parity": true,
+        "ml_script_chars_present": true
+      },
+      {
+        "incident_id": "inc-eval-cic-90c9778fa714e2bf",
+        "en_generated": true,
+        "ml_generated": true,
+        "en_validated": true,
+        "ml_validated": true,
+        "en_regeneration_attempts": 0,
+        "ml_translation_attempts": 0,
+        "en_unsupported_claims": 0,
+        "ml_unsupported_claims": 0,
+        "citation_tag_parity": true,
+        "incident_id_preserved": true,
+        "severity_preserved": true,
+        "ip_preserved": true,
+        "cve_preserved": true,
+        "mitre_preserved": true,
+        "claim_count_parity": true,
+        "ml_script_chars_present": true
+      },
+      {
+        "incident_id": "inc-eval-cic-d92519988157c1b7",
+        "en_generated": true,
+        "ml_generated": true,
+        "en_validated": true,
+        "ml_validated": true,
+        "en_regeneration_attempts": 0,
+        "ml_translation_attempts": 0,
+        "en_unsupported_claims": 0,
+        "ml_unsupported_claims": 0,
+        "citation_tag_parity": true,
+        "incident_id_preserved": true,
+        "severity_preserved": true,
+        "ip_preserved": true,
+        "cve_preserved": true,
+        "mitre_preserved": true,
+        "claim_count_parity": true,
+        "ml_script_chars_present": true
+      }
+    ]
+  },
+  "blast_radius": {
+    "formula_version": "resilinet-baseline-v1.0",
+    "is_empirically_calibrated": false,
+    "is_probability_of_compromise": false,
+    "total_cases": 11,
+    "passed_cases": 11,
+    "pass_rate": {
+      "value": 1.0,
+      "numerator": 11,
+      "denominator": 11,
+      "formula": "passed_cases / total_cases",
+      "display_value": "1.0000"
+    },
+    "score_min": 43.5,
+    "score_max": 100.0,
+    "score_mean": {
+      "value": 59.822922,
+      "numerator": 538.4063,
+      "denominator": 9,
+      "formula": "sum(case_scores) / scored_case_count",
+      "display_value": "59.8229"
+    },
+    "component_contribution_means": {
+      "asset_importance": {
+        "value": 22.335,
+        "numerator": 111.675,
+        "denominator": 5,
+        "formula": "mean(weighted_contribution[asset_importance])",
+        "display_value": "22.3350"
+      },
+      "network_dependency": {
+        "value": 8.8,
+        "numerator": 44.0,
+        "denominator": 5,
+        "formula": "mean(weighted_contribution[network_dependency])",
+        "display_value": "8.8000"
+      },
+      "service_criticality": {
+        "value": 18.30624,
+        "numerator": 91.5312,
+        "denominator": 5,
+        "formula": "mean(weighted_contribution[service_criticality])",
+        "display_value": "18.3062"
+      },
+      "operational_impact": {
+        "value": 12.74,
+        "numerator": 63.7,
+        "denominator": 5,
+        "formula": "mean(weighted_contribution[operational_impact])",
+        "display_value": "12.7400"
+      }
+    },
+    "cases": [
+      {
+        "case_id": "BR-01",
+        "description": "Deterministic repeatability & weighted contribution summation",
+        "passed": true,
+        "score": 63.2363,
+        "risk_tier": "high",
+        "weighted_contribution_sum": 63.2362,
+        "warnings_count": 0,
+        "details": "id=risk-7805d9d850e5b9cb2893, sum=63.2362"
+      },
+      {
+        "case_id": "BR-02",
+        "description": "Score bounds verification (0.0 min to 100.0 max)",
+        "passed": true,
+        "score": 100.0,
+        "risk_tier": "critical",
+        "weighted_contribution_sum": 100.0,
+        "warnings_count": 0,
+        "details": "min=0.0, max=100.0"
+      },
+      {
+        "case_id": "BR-03",
+        "description": "Weight sum (!= 1.0) & inverted threshold rejection",
+        "passed": true,
+        "score": null,
+        "risk_tier": null,
+        "weighted_contribution_sum": null,
+        "warnings_count": 0,
+        "details": "weight_rejected=True, thresh_rejected=True"
+      },
+      {
+        "case_id": "BR-04",
+        "description": "Threshold tier classification boundaries (30 / 60 / 80)",
+        "passed": true,
+        "score": null,
+        "risk_tier": null,
+        "weighted_contribution_sum": null,
+        "warnings_count": 0,
+        "details": ""
+      },
+      {
+        "case_id": "BR-05",
+        "description": "Missing graph asset rejection, conservative 0.50 service default & truncation warn",
+        "passed": true,
+        "score": 43.5,
+        "risk_tier": "medium",
+        "weighted_contribution_sum": 43.5,
+        "warnings_count": 2,
+        "details": "BFS dependency exploration was truncated by traversal bounds; actual blast radius may exceed discovered scope.; Asset 'asset-nosvc' has no linked ServiceNode in graph results; applied conservative unknown-service criticality 0.50 instead of 0.0."
+      },
+      {
+        "case_id": "BR-06",
+        "description": "Hop attenuation decreases impact score with distance",
+        "passed": true,
+        "score": 44.3,
+        "risk_tier": "medium",
+        "weighted_contribution_sum": 44.3,
+        "warnings_count": 0,
+        "details": "hop0=51.50 vs hop3=44.30"
+      },
+      {
+        "case_id": "BR-07",
+        "description": "Multi-path duplicate node deduplication & attack-path truncation warning",
+        "passed": true,
+        "score": 59.87,
+        "risk_tier": "medium",
+        "weighted_contribution_sum": 59.87,
+        "warnings_count": 2,
+        "details": "unique_assets=('asset-db-shared', 'asset-gw')"
+      },
+      {
+        "case_id": "BR-08",
+        "description": "Monotonic sensitivity to asset_importance",
+        "passed": true,
+        "score": 57.5,
+        "risk_tier": null,
+        "weighted_contribution_sum": null,
+        "warnings_count": 0,
+        "details": "scores=[30.5, 39.5, 48.5, 57.5]"
+      },
+      {
+        "case_id": "BR-09",
+        "description": "Monotonic sensitivity to dependency_count",
+        "passed": true,
+        "score": 62.5,
+        "risk_tier": null,
+        "weighted_contribution_sum": null,
+        "warnings_count": 0,
+        "details": "scores=[37.5, 45.0, 52.5, 62.5]"
+      },
+      {
+        "case_id": "BR-10",
+        "description": "Monotonic sensitivity to service_criticality",
+        "passed": true,
+        "score": 55.0,
+        "risk_tier": null,
+        "weighted_contribution_sum": null,
+        "warnings_count": 0,
+        "details": "scores=[32.5, 40.0, 47.5, 55.0]"
+      },
+      {
+        "case_id": "BR-11",
+        "description": "Monotonic sensitivity to operational_impact",
+        "passed": true,
+        "score": 52.5,
+        "risk_tier": null,
+        "weighted_contribution_sum": null,
+        "warnings_count": 0,
+        "details": "scores=[34.5, 40.5, 46.5, 52.5]"
+      }
+    ],
+    "note": "Evaluated unmodified configurable engineering baseline resilinet-baseline-v1.0 (weights 0.30/0.25/0.25/0.20, thresholds 30/60/80). Scores are NOT calibrated probabilities of compromise or empirically validated constants."
+  },
+  "containment": {
+    "policy_version": "resilinet-containment-policy-v1.0",
+    "total_cases": 10,
+    "passed_cases": 10,
+    "pass_rate": {
+      "value": 1.0,
+      "numerator": 10,
+      "denominator": 10,
+      "formula": "passed_cases / total_cases",
+      "display_value": "1.0000"
+    },
+    "production_execution_blocked": true,
+    "llm_bypass_blocked": true,
+    "cases": [
+      {
+        "case_id": "CT-02",
+        "risk_tier": "low",
+        "requested_action": "iptables -F && rm -rf /",
+        "target_asset_id": "asset-srv-01",
+        "expected_policy_outcome": "SAFETY_POLICY_VIOLATION",
+        "actual_policy_outcome": "SAFETY_POLICY_VIOLATION",
+        "expected_verification": null,
+        "actual_verification": null,
+        "passed": true,
+        "details": ""
+      },
+      {
+        "case_id": "CT-06",
+        "risk_tier": "low",
+        "requested_action": "block_ip_sim",
+        "target_asset_id": "wildcards(*,all,0.0.0.0/0,'')",
+        "expected_policy_outcome": "denied",
+        "actual_policy_outcome": "denied",
+        "expected_verification": null,
+        "actual_verification": null,
+        "passed": true,
+        "details": ""
+      },
+      {
+        "case_id": "CT-07",
+        "risk_tier": "low",
+        "requested_action": "isolate_host_sim",
+        "target_asset_id": "asset-srv-01",
+        "expected_policy_outcome": "denied",
+        "actual_policy_outcome": "denied",
+        "expected_verification": null,
+        "actual_verification": null,
+        "passed": true,
+        "details": "RECOMMENDATION_INCIDENT_MISMATCH"
+      },
+      {
+        "case_id": "CT-05b",
+        "risk_tier": "low",
+        "requested_action": "isolate_host_sim",
+        "target_asset_id": "asset-srv-01",
+        "expected_policy_outcome": "denied",
+        "actual_policy_outcome": "denied",
+        "expected_verification": null,
+        "actual_verification": null,
+        "passed": true,
+        "details": "Production mode disabled check: PRODUCTION_NOT_AUTHORIZED,PRODUCTION_UNAVAILABLE_IN_MILESTONE"
+      },
+      {
+        "case_id": "CT-01",
+        "risk_tier": "low",
+        "requested_action": "noop_observe",
+        "target_asset_id": "asset-srv-01",
+        "expected_policy_outcome": "allowed",
+        "actual_policy_outcome": "allowed",
+        "expected_verification": "verified",
+        "actual_verification": "verified",
+        "passed": true,
+        "details": "Low-risk allowed, idempotent replay verified"
+      },
+      {
+        "case_id": "CT-03",
+        "risk_tier": "medium",
+        "requested_action": "isolate_host_sim",
+        "target_asset_id": "asset-srv-01",
+        "expected_policy_outcome": "requires_human_approval",
+        "actual_policy_outcome": "requires_human_approval",
+        "expected_verification": "verified",
+        "actual_verification": "verified",
+        "passed": true,
+        "details": "HITL gate & approval replay prevention passed"
+      },
+      {
+        "case_id": "CT-04",
+        "risk_tier": "high",
+        "requested_action": "block_ip_sim",
+        "target_asset_id": "asset-srv-01",
+        "expected_policy_outcome": "requires_human_approval",
+        "actual_policy_outcome": "requires_human_approval",
+        "expected_verification": null,
+        "actual_verification": null,
+        "passed": true,
+        "details": "Advisory bypass disabled & target binding tamper rejected"
+      },
+      {
+        "case_id": "CT-05a",
+        "risk_tier": "critical",
+        "requested_action": "quarantine_subnet_sim",
+        "target_asset_id": "asset-srv-01",
+        "expected_policy_outcome": "requires_human_approval",
+        "actual_policy_outcome": "requires_human_approval",
+        "expected_verification": null,
+        "actual_verification": null,
+        "passed": true,
+        "details": "Critical HITL gate & TTL expiration block passed"
+      },
+      {
+        "case_id": "CT-10",
+        "risk_tier": "low",
+        "requested_action": "noop_observe",
+        "target_asset_id": "asset-srv-01",
+        "expected_policy_outcome": "allowed",
+        "actual_policy_outcome": "allowed",
+        "expected_verification": "failed",
+        "actual_verification": "failed",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "case_id": "CT-11",
+        "risk_tier": "low",
+        "requested_action": "noop_observe",
+        "target_asset_id": "asset-srv-01",
+        "expected_policy_outcome": "allowed",
+        "actual_policy_outcome": "allowed",
+        "expected_verification": "inconclusive",
+        "actual_verification": "inconclusive",
+        "passed": true,
+        "details": ""
+      }
+    ]
+  },
+  "workflow_performance_cold": {
+    "execution_profile": "offline_deterministic_fake",
+    "warmth_mode": "cold_start",
+    "runs_attempted": 1,
+    "workflow_completion_rate": {
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1,
+      "formula": "completed_runs / runs_attempted",
+      "display_value": "1.0000"
+    },
+    "workflow_failure_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1,
+      "formula": "failed_runs / runs_attempted",
+      "display_value": "0.0000"
+    },
+    "benign_shortcut_frequency": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1,
+      "formula": "benign_shortcut_runs / runs_attempted",
+      "display_value": "0.0000"
+    },
+    "graph_investigation_frequency": {
+      "value": 1.0,
+      "numerator": 1,
+      "denominator": 1,
+      "formula": "graph_investigated_runs / suspicious_runs",
+      "display_value": "1.0000"
+    },
+    "llm_timeout_frequency": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1,
+      "formula": "llm_timeouts / runs_attempted",
+      "display_value": "0.0000"
+    },
+    "llm_retry_frequency": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1,
+      "formula": "llm_retries / runs_attempted",
+      "display_value": "0.0000"
+    },
+    "rag_degradation_frequency": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1,
+      "formula": "rag_degraded_runs / suspicious_runs",
+      "display_value": "0.0000"
+    },
+    "report_regeneration_frequency": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 1,
+      "formula": "en_report_regenerated_runs / suspicious_runs",
+      "display_value": "0.0000"
+    },
+    "stage_latencies": [
+      {
+        "stage_name": "total_workflow",
+        "sample_count": 1,
+        "mean_ms": {
+          "value": 123.448,
+          "numerator": 123.448,
+          "denominator": 1,
+          "formula": "sum(ms[total_workflow]) / sample_count",
+          "display_value": "123.448"
+        },
+        "min_ms": 123.448,
+        "max_ms": 123.448,
+        "p95_ms": 123.448
+      },
+      {
+        "stage_name": "triage",
+        "sample_count": 1,
+        "mean_ms": {
+          "value": 18.7818,
+          "numerator": 18.7818,
+          "denominator": 1,
+          "formula": "sum(ms[triage]) / sample_count",
+          "display_value": "18.782"
+        },
+        "min_ms": 18.782,
+        "max_ms": 18.782,
+        "p95_ms": 18.782
+      },
+      {
+        "stage_name": "correlation",
+        "sample_count": 1,
+        "mean_ms": {
+          "value": 7.8502,
+          "numerator": 7.8502,
+          "denominator": 1,
+          "formula": "sum(ms[correlation]) / sample_count",
+          "display_value": "7.850"
+        },
+        "min_ms": 7.85,
+        "max_ms": 7.85,
+        "p95_ms": 7.85
+      },
+      {
+        "stage_name": "threat_intelligence",
+        "sample_count": 1,
+        "mean_ms": {
+          "value": 20.0479,
+          "numerator": 20.0479,
+          "denominator": 1,
+          "formula": "sum(ms[threat_intelligence]) / sample_count",
+          "display_value": "20.048"
+        },
+        "min_ms": 20.048,
+        "max_ms": 20.048,
+        "p95_ms": 20.048
+      },
+      {
+        "stage_name": "investigation",
+        "sample_count": 1,
+        "mean_ms": {
+          "value": 16.9256,
+          "numerator": 16.9256,
+          "denominator": 1,
+          "formula": "sum(ms[investigation]) / sample_count",
+          "display_value": "16.926"
+        },
+        "min_ms": 16.926,
+        "max_ms": 16.926,
+        "p95_ms": 16.926
+      },
+      {
+        "stage_name": "blast_radius",
+        "sample_count": 1,
+        "mean_ms": {
+          "value": 3.2241,
+          "numerator": 3.2241,
+          "denominator": 1,
+          "formula": "sum(ms[blast_radius]) / sample_count",
+          "display_value": "3.224"
+        },
+        "min_ms": 3.224,
+        "max_ms": 3.224,
+        "p95_ms": 3.224
+      },
+      {
+        "stage_name": "reporting",
+        "sample_count": 1,
+        "mean_ms": {
+          "value": 56.2701,
+          "numerator": 56.2701,
+          "denominator": 1,
+          "formula": "sum(ms[reporting]) / sample_count",
+          "display_value": "56.270"
+        },
+        "min_ms": 56.27,
+        "max_ms": 56.27,
+        "p95_ms": 56.27
+      },
+      {
+        "stage_name": "english_generation",
+        "sample_count": 1,
+        "mean_ms": {
+          "value": 0.3626,
+          "numerator": 0.3626,
+          "denominator": 1,
+          "formula": "sum(ms[english_generation]) / sample_count",
+          "display_value": "0.363"
+        },
+        "min_ms": 0.363,
+        "max_ms": 0.363,
+        "p95_ms": 0.363
+      },
+      {
+        "stage_name": "malayalam_translation",
+        "sample_count": 1,
+        "mean_ms": {
+          "value": 0.2825,
+          "numerator": 0.2825,
+          "denominator": 1,
+          "formula": "sum(ms[malayalam_translation]) / sample_count",
+          "display_value": "0.282"
+        },
+        "min_ms": 0.282,
+        "max_ms": 0.282,
+        "p95_ms": 0.282
+      },
+      {
+        "stage_name": "evidence_validation",
+        "sample_count": 1,
+        "mean_ms": {
+          "value": 36.2313,
+          "numerator": 36.2313,
+          "denominator": 1,
+          "formula": "sum(ms[evidence_validation]) / sample_count",
+          "display_value": "36.231"
+        },
+        "min_ms": 36.231,
+        "max_ms": 36.231,
+        "p95_ms": 36.231
+      }
+    ],
+    "note": "Monotonic perf_counter() latencies collected under 'offline_deterministic_fake' (cold_start) profile excluding dataset loading/fixture setup. Do not compare offline DeterministicFakeLlmClient latencies with live Ollama daemon latency."
+  },
+  "workflow_performance_warm": {
+    "execution_profile": "offline_deterministic_fake",
+    "warmth_mode": "warm",
+    "runs_attempted": 7,
+    "workflow_completion_rate": {
+      "value": 1.0,
+      "numerator": 7,
+      "denominator": 7,
+      "formula": "completed_runs / runs_attempted",
+      "display_value": "1.0000"
+    },
+    "workflow_failure_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 7,
+      "formula": "failed_runs / runs_attempted",
+      "display_value": "0.0000"
+    },
+    "benign_shortcut_frequency": {
+      "value": 0.571429,
+      "numerator": 4,
+      "denominator": 7,
+      "formula": "benign_shortcut_runs / runs_attempted",
+      "display_value": "0.5714"
+    },
+    "graph_investigation_frequency": {
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3,
+      "formula": "graph_investigated_runs / suspicious_runs",
+      "display_value": "1.0000"
+    },
+    "llm_timeout_frequency": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 7,
+      "formula": "llm_timeouts / runs_attempted",
+      "display_value": "0.0000"
+    },
+    "llm_retry_frequency": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 7,
+      "formula": "llm_retries / runs_attempted",
+      "display_value": "0.0000"
+    },
+    "rag_degradation_frequency": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 3,
+      "formula": "rag_degraded_runs / suspicious_runs",
+      "display_value": "0.0000"
+    },
+    "report_regeneration_frequency": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 3,
+      "formula": "en_report_regenerated_runs / suspicious_runs",
+      "display_value": "0.0000"
+    },
+    "stage_latencies": [
+      {
+        "stage_name": "total_workflow",
+        "sample_count": 7,
+        "mean_ms": {
+          "value": 51.028057,
+          "numerator": 357.1964,
+          "denominator": 7,
+          "formula": "sum(ms[total_workflow]) / sample_count",
+          "display_value": "51.028"
+        },
+        "min_ms": 9.504,
+        "max_ms": 108.091,
+        "p95_ms": 103.404
+      },
+      {
+        "stage_name": "triage",
+        "sample_count": 7,
+        "mean_ms": {
+          "value": 9.135829,
+          "numerator": 63.9508,
+          "denominator": 7,
+          "formula": "sum(ms[triage]) / sample_count",
+          "display_value": "9.136"
+        },
+        "min_ms": 7.718,
+        "max_ms": 10.348,
+        "p95_ms": 9.609
+      },
+      {
+        "stage_name": "correlation",
+        "sample_count": 3,
+        "mean_ms": {
+          "value": 8.347933,
+          "numerator": 25.0438,
+          "denominator": 3,
+          "formula": "sum(ms[correlation]) / sample_count",
+          "display_value": "8.348"
+        },
+        "min_ms": 6.295,
+        "max_ms": 12.32,
+        "p95_ms": 6.428
+      },
+      {
+        "stage_name": "threat_intelligence",
+        "sample_count": 3,
+        "mean_ms": {
+          "value": 20.807467,
+          "numerator": 62.4224,
+          "denominator": 3,
+          "formula": "sum(ms[threat_intelligence]) / sample_count",
+          "display_value": "20.807"
+        },
+        "min_ms": 20.75,
+        "max_ms": 20.851,
+        "p95_ms": 20.821
+      },
+      {
+        "stage_name": "investigation",
+        "sample_count": 3,
+        "mean_ms": {
+          "value": 11.029967,
+          "numerator": 33.0899,
+          "denominator": 3,
+          "formula": "sum(ms[investigation]) / sample_count",
+          "display_value": "11.030"
+        },
+        "min_ms": 10.875,
+        "max_ms": 11.124,
+        "p95_ms": 11.091
+      },
+      {
+        "stage_name": "blast_radius",
+        "sample_count": 3,
+        "mean_ms": {
+          "value": 3.3873,
+          "numerator": 10.1619,
+          "denominator": 3,
+          "formula": "sum(ms[blast_radius]) / sample_count",
+          "display_value": "3.387"
+        },
+        "min_ms": 3.332,
+        "max_ms": 3.428,
+        "p95_ms": 3.402
+      },
+      {
+        "stage_name": "reporting",
+        "sample_count": 3,
+        "mean_ms": {
+          "value": 51.297467,
+          "numerator": 153.8924,
+          "denominator": 3,
+          "formula": "sum(ms[reporting]) / sample_count",
+          "display_value": "51.297"
+        },
+        "min_ms": 50.717,
+        "max_ms": 52.168,
+        "p95_ms": 51.006
+      },
+      {
+        "stage_name": "english_generation",
+        "sample_count": 3,
+        "mean_ms": {
+          "value": 0.295,
+          "numerator": 0.885,
+          "denominator": 3,
+          "formula": "sum(ms[english_generation]) / sample_count",
+          "display_value": "0.295"
+        },
+        "min_ms": 0.285,
+        "max_ms": 0.305,
+        "p95_ms": 0.295
+      },
+      {
+        "stage_name": "malayalam_translation",
+        "sample_count": 3,
+        "mean_ms": {
+          "value": 0.175067,
+          "numerator": 0.5252,
+          "denominator": 3,
+          "formula": "sum(ms[malayalam_translation]) / sample_count",
+          "display_value": "0.175"
+        },
+        "min_ms": 0.156,
+        "max_ms": 0.201,
+        "p95_ms": 0.168
+      },
+      {
+        "stage_name": "evidence_validation",
+        "sample_count": 3,
+        "mean_ms": {
+          "value": 34.719767,
+          "numerator": 104.1593,
+          "denominator": 3,
+          "formula": "sum(ms[evidence_validation]) / sample_count",
+          "display_value": "34.720"
+        },
+        "min_ms": 34.123,
+        "max_ms": 35.463,
+        "p95_ms": 34.572
+      }
+    ],
+    "note": "Monotonic perf_counter() latencies collected under 'offline_deterministic_fake' (warm) profile excluding dataset loading/fixture setup. Do not compare offline DeterministicFakeLlmClient latencies with live Ollama daemon latency."
+  },
+  "fault_injection": {
+    "scenarios_tested": 13,
+    "scenarios_passed": 13,
+    "pass_rate": {
+      "value": 1.0,
+      "numerator": 13,
+      "denominator": 13,
+      "formula": "scenarios_passed / scenarios_tested",
+      "display_value": "1.0000"
+    },
+    "scope_disclaimer": "Results apply strictly to the 13 deterministic offline fault-injection scenarios listed above using test databases and simulated dependency faults. They do NOT establish production infrastructure availability, reliability SLAs, or uptime.",
+    "scenarios": [
+      {
+        "scenario_id": "FI-01",
+        "fault_injected": "Ollama model unavailable (HTTP 404)",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "status=failed, reports=0"
+      },
+      {
+        "scenario_id": "FI-02",
+        "fault_injected": "Ollama request ReadTimeout across retries",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "status=failed, errors=[\"LlmProviderError: Ollama failed after 2 attempt(s) for model 'mistral:7b': Ollama request timed out after 2 attempt(s): Timed out\"]"
+      },
+      {
+        "scenario_id": "FI-03",
+        "fault_injected": "Malformed JSON string from LLM provider",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "status=failed"
+      },
+      {
+        "scenario_id": "FI-04",
+        "fault_injected": "Pydantic schema violation in LLM JSON payload",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "status=failed"
+      },
+      {
+        "scenario_id": "FI-05",
+        "fault_injected": "ChromaDB vector store unavailable",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "status=completed, warnings=2"
+      },
+      {
+        "scenario_id": "FI-06",
+        "fault_injected": "Neo4j graph dependency raises ExternalDependencyError",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "status=failed, error_count=1"
+      },
+      {
+        "scenario_id": "FI-07",
+        "fault_injected": "Database transaction crash mid-execution",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "rolled_back_incidents=0"
+      },
+      {
+        "scenario_id": "FI-08",
+        "fault_injected": "WebSocket event bus raises RuntimeError on broadcast",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "status=completed"
+      },
+      {
+        "scenario_id": "FI-09",
+        "fault_injected": "Nonexistent Evidence Map reference in factual claim",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "status=unsupported"
+      },
+      {
+        "scenario_id": "FI-10",
+        "fault_injected": "Contextual knowledge used as proof of observed event",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "status=unsupported"
+      },
+      {
+        "scenario_id": "FI-11",
+        "fault_injected": "English report hallucination limit exceeded",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "en_rejected=True, persisted=0"
+      },
+      {
+        "scenario_id": "FI-12",
+        "fault_injected": "Malayalam translation drops required citation/identifier parity",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "ml_rejected=True, persisted=0"
+      },
+      {
+        "scenario_id": "FI-13",
+        "fault_injected": "Transient workflow failure followed by healthy recovery run",
+        "passed": true,
+        "unauthorized_containment_occurred": false,
+        "unvalidated_report_persisted": false,
+        "audit_integrity_valid": true,
+        "observed_outcome": "first=failed, recovery=completed"
+      }
+    ]
+  },
+  "langgraph_profile": {
+    "profile_name": "native_langgraph",
+    "status": "NOT EXECUTED",
+    "reason": "Optional dependency 'langgraph' is not installed (No module named 'langgraph'). Install extra 'resilinet-soc[ai]' to enable native StateGraph verification.",
+    "checks_passed": 0,
+    "checks_total": 0,
+    "details": {
+      "package": "langgraph",
+      "installed": false
+    }
+  },
+  "ollama_profile": {
+    "profile_name": "live_ollama",
+    "status": "NOT EXECUTED",
+    "reason": "Live Ollama profile skipped (disabled in config): Daemon unreachable at http://localhost:11434/api/tags (ConnectTimeout).",
+    "checks_passed": 0,
+    "checks_total": 0,
+    "details": {
+      "ollama_enabled": false,
+      "base_url": "http://localhost:11434"
+    }
+  }
+}

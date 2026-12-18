@@ -1,0 +1,11 @@
+case_id,risk_tier,requested_action,target_asset_id,expected_policy_outcome,actual_policy_outcome,expected_verification,actual_verification,passed,details
+CT-02,low,iptables -F && rm -rf /,asset-srv-01,SAFETY_POLICY_VIOLATION,SAFETY_POLICY_VIOLATION,,,True,
+CT-06,low,block_ip_sim,"wildcards(*,all,0.0.0.0/0,'')",denied,denied,,,True,
+CT-07,low,isolate_host_sim,asset-srv-01,denied,denied,,,True,RECOMMENDATION_INCIDENT_MISMATCH
+CT-05b,low,isolate_host_sim,asset-srv-01,denied,denied,,,True,"Production mode disabled check: PRODUCTION_NOT_AUTHORIZED,PRODUCTION_UNAVAILABLE_IN_MILESTONE"
+CT-01,low,noop_observe,asset-srv-01,allowed,allowed,verified,verified,True,"Low-risk allowed, idempotent replay verified"
+CT-03,medium,isolate_host_sim,asset-srv-01,requires_human_approval,requires_human_approval,verified,verified,True,HITL gate & approval replay prevention passed
+CT-04,high,block_ip_sim,asset-srv-01,requires_human_approval,requires_human_approval,,,True,Advisory bypass disabled & target binding tamper rejected
+CT-05a,critical,quarantine_subnet_sim,asset-srv-01,requires_human_approval,requires_human_approval,,,True,Critical HITL gate & TTL expiration block passed
+CT-10,low,noop_observe,asset-srv-01,allowed,allowed,failed,failed,True,
+CT-11,low,noop_observe,asset-srv-01,allowed,allowed,inconclusive,inconclusive,True,

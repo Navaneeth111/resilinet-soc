@@ -1,0 +1,86 @@
+{
+  "experiment_id": "m6b-baseline-eval",
+  "timestamp_utc": "2026-12-04T03:26:00.924207Z",
+  "dataset_name": "CIC-IDS2017-Synthetic-Schema-Fixture",
+  "dataset_version": "m6b-synthetic-validation-v1.0",
+  "dataset_kind": "synthetic_cic_ids2017_schema_validation",
+  "dataset_file_hashes": {
+    "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": "9a07ccb618e663738291dc1de45161d78628479c1d688e4eb181bd23a89bcfa4",
+    "Thursday-WorkingHours-WebPortScan.pcap_ISCX.csv": "6b2b6764ca100fc584f7363d51f2c9b3eee85a9f9ff14cd4b48a340fa0353e44",
+    "Tuesday-WorkingHours-BruteForce.pcap_ISCX.csv": "77c97812b2b222152cfa8e05524836c1664a2446bda0c981654400b2cf74502c",
+    "Wednesday-WorkingHours-DoS.pcap_ISCX.csv": "358dce784300c75ba5e2ab5ea02622130ed48d7e7b1be1958f2f887f481fe4eb"
+  },
+  "split_config": {
+    "strategy": "capture_file_aware",
+    "train_ratio": 0.2,
+    "tuning_ratio": 0.2,
+    "eval_ratio": 0.6,
+    "random_seed": 42,
+    "group_by_flow_key": true
+  },
+  "random_seed": 42,
+  "provider_config": {
+    "ollama_enabled": false,
+    "ollama_base_url": "http://localhost:11434",
+    "chroma_enabled": false,
+    "neo4j_enabled": false,
+    "kafka_enabled": false,
+    "containment_mode": "simulation"
+  },
+  "model_names": {
+    "triage": "fake/mistral:7b",
+    "enrichment": "fake/qwen2.5:14b",
+    "narrative": "fake/gemma3:27b"
+  },
+  "prompt_and_schema_version": "resilinet-m5b-prompts-v1.0",
+  "evaluation_config": {
+    "max_bfs_depth": 3,
+    "max_dfs_depth": 4,
+    "max_path_results": 15,
+    "max_hallucination_rate": 0.05,
+    "max_regeneration_attempts": 2,
+    "weights": {
+      "asset_importance": 0.3,
+      "network_dependency": 0.25,
+      "service_criticality": 0.25,
+      "operational_impact": 0.2
+    }
+  },
+  "formula_version": "resilinet-baseline-v1.0",
+  "policy_version": "resilinet-containment-policy-v1.0",
+  "software_version": "0.1.0",
+  "git_commit": "unavailable",
+  "evaluated_samples_count": 8,
+  "excluded_samples_count": 3,
+  "warnings": [
+    "SYNTHETIC HARNESS VALIDATION ONLY: Real CIC-IDS2017 CSV files are absent in this workspace. Results validate harness correctness, not empirical intrusion detection performance on the real CIC-IDS2017 dataset.",
+    "LangGraph profile: NOT EXECUTED (Optional dependency 'langgraph' is not installed (No module named 'langgraph'). Install extra 'resilinet-soc[ai]' to enable native StateGraph verification.)",
+    "Ollama profile: NOT EXECUTED (Live Ollama profile skipped (disabled in config): Daemon unreachable at http://localhost:11434/api/tags (ConnectTimeout).)"
+  ],
+  "failed_or_excluded_cases": [
+    {
+      "row_index": 5,
+      "capture_file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "raw_source_record_id": "192.168.10.50-10.0.1.50-51001-80-6",
+      "reason_code": "DUPLICATE_ROW",
+      "reason_detail": "Duplicate Flow ID '192.168.10.50-10.0.1.50-51001-80-6'.",
+      "raw_label_if_present": "DDoS"
+    },
+    {
+      "row_index": 6,
+      "capture_file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "raw_source_record_id": "192.168.10.99-10.0.1.50-59999-80-6",
+      "reason_code": "INVALID_NUMERIC_METRIC",
+      "reason_detail": "Non-finite or negative metric 'flow bytes/s= NaN'.",
+      "raw_label_if_present": "BENIGN"
+    },
+    {
+      "row_index": 14,
+      "capture_file": "Tuesday-WorkingHours-BruteForce.pcap_ISCX.csv",
+      "raw_source_record_id": "192.168.10.88-10.0.1.50-44299-22-6",
+      "reason_code": "MISSING_LABEL",
+      "reason_detail": "Required 'Label' column is missing or empty.",
+      "raw_label_if_present": null
+    }
+  ]
+}

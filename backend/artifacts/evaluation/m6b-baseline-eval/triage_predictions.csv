@@ -1,0 +1,17 @@
+sample_id,evaluation_mode,actual_is_attack,actual_class,predicted_is_attack,predicted_class,predicted_severity,raw_confidence,accepted_hypotheses,total_hypotheses,ambiguous_prediction,model_name,latency_ms
+cic-cd77b73a1f0f28a9,blinded_telemetry_only,True,Critical_Severity_Attack,True,Medium_Severity_Attack,medium,0.86,2,2,False,fake/mistral:7b,48.744
+cic-98c739a4b8678178,blinded_telemetry_only,True,Critical_Severity_Attack,True,Medium_Severity_Attack,medium,0.86,2,2,False,fake/mistral:7b,14.5712
+cic-8bb70885cf4eec0f,blinded_telemetry_only,False,Benign_Info,True,Medium_Severity_Attack,medium,0.86,2,2,False,fake/mistral:7b,12.7466
+cic-8e86bf3156fa2011,blinded_telemetry_only,False,Benign_Info,True,Medium_Severity_Attack,medium,0.86,2,2,False,fake/mistral:7b,12.8973
+cic-90c9778fa714e2bf,blinded_telemetry_only,True,High_Severity_Attack,True,Medium_Severity_Attack,medium,0.86,2,2,False,fake/mistral:7b,13.4023
+cic-d92519988157c1b7,blinded_telemetry_only,True,High_Severity_Attack,True,Medium_Severity_Attack,medium,0.86,2,2,False,fake/mistral:7b,13.1086
+cic-1d24958026a98900,blinded_telemetry_only,False,Benign_Info,True,Medium_Severity_Attack,medium,0.86,2,2,False,fake/mistral:7b,13.629
+cic-bbe6f40c08196a58,blinded_telemetry_only,False,Benign_Info,True,Medium_Severity_Attack,medium,0.86,2,2,False,fake/mistral:7b,13.7662
+cic-cd77b73a1f0f28a9,ocsf_replay_labelled,True,Critical_Severity_Attack,True,Critical_Severity_Attack,critical,0.86,2,2,False,fake/mistral:7b,0.0
+cic-98c739a4b8678178,ocsf_replay_labelled,True,Critical_Severity_Attack,True,Critical_Severity_Attack,critical,0.86,2,2,False,fake/mistral:7b,0.0
+cic-8bb70885cf4eec0f,ocsf_replay_labelled,False,Benign_Info,False,Benign_Info,info,0.25,0,1,False,fake/mistral:7b,0.0
+cic-8e86bf3156fa2011,ocsf_replay_labelled,False,Benign_Info,False,Benign_Info,info,0.25,0,1,False,fake/mistral:7b,0.0
+cic-90c9778fa714e2bf,ocsf_replay_labelled,True,High_Severity_Attack,True,High_Severity_Attack,high,0.86,2,2,False,fake/mistral:7b,0.0
+cic-d92519988157c1b7,ocsf_replay_labelled,True,High_Severity_Attack,True,High_Severity_Attack,high,0.86,2,2,False,fake/mistral:7b,0.0
+cic-1d24958026a98900,ocsf_replay_labelled,False,Benign_Info,False,Benign_Info,info,0.25,0,1,False,fake/mistral:7b,0.0
+cic-bbe6f40c08196a58,ocsf_replay_labelled,False,Benign_Info,False,Benign_Info,info,0.25,0,1,False,fake/mistral:7b,0.0

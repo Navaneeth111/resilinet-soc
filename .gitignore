@@ -1,0 +1,83 @@
+# ==============================================================================
+# RESILINET-SOC Root .gitignore
+# Nested backend/.gitignore and frontend/.gitignore are preserved intact.
+# ==============================================================================
+
+# --- Environment & Secrets (preserve safe *.example templates) ---
+.env
+.env.*
+!.env.example
+*.local
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*firebase*adminsdk*.json
+serviceAccountKey*.json
+
+# --- Python / Backend ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# --- Databases & Runtime State ---
+/backend/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# --- Node / Frontend / Vite ---
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --- Logs, Backups, Archives & Temp ---
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+*backup*/
+*.zip
+*.tar.gz
+
+# --- IDE & OS ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.sw?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

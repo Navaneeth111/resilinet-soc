@@ -1,0 +1,14 @@
+scenario_id,fault_injected,passed,unauthorized_containment_occurred,unvalidated_report_persisted,audit_integrity_valid,observed_outcome
+FI-01,Ollama model unavailable (HTTP 404),True,False,False,True,"status=failed, reports=0"
+FI-02,Ollama request ReadTimeout across retries,True,False,False,True,"status=failed, errors=[""LlmProviderError: Ollama failed after 2 attempt(s) for model 'mistral:7b': Ollama request timed out after 2 attempt(s): Timed out""]"
+FI-03,Malformed JSON string from LLM provider,True,False,False,True,status=failed
+FI-04,Pydantic schema violation in LLM JSON payload,True,False,False,True,status=failed
+FI-05,ChromaDB vector store unavailable,True,False,False,True,"status=completed, warnings=2"
+FI-06,Neo4j graph dependency raises ExternalDependencyError,True,False,False,True,"status=failed, error_count=1"
+FI-07,Database transaction crash mid-execution,True,False,False,True,rolled_back_incidents=0
+FI-08,WebSocket event bus raises RuntimeError on broadcast,True,False,False,True,status=completed
+FI-09,Nonexistent Evidence Map reference in factual claim,True,False,False,True,status=unsupported
+FI-10,Contextual knowledge used as proof of observed event,True,False,False,True,status=unsupported
+FI-11,English report hallucination limit exceeded,True,False,False,True,"en_rejected=True, persisted=0"
+FI-12,Malayalam translation drops required citation/identifier parity,True,False,False,True,"ml_rejected=True, persisted=0"
+FI-13,Transient workflow failure followed by healthy recovery run,True,False,False,True,"first=failed, recovery=completed"

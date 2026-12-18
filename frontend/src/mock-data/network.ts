@@ -1,0 +1,151 @@
+import type {
+  AuditLogEntry,
+  NetworkSecuritySummary,
+  SocNotification,
+} from "@/types";
+
+export const MOCK_NETWORK_SUMMARY: NetworkSecuritySummary = {
+  monitoredAssets: 1284,
+  assetBreakdown: {
+    servers: 342,
+    endpoints: 684,
+    cloudWorkloads: 214,
+    gateways: 44,
+  },
+  suspiciousConnections: 38,
+  blockedConnections24h: 1942,
+  affectedNodeCount: 5,
+  affectedNodes: [
+    {
+      id: "node-01",
+      hostname: "prod-auth-gw-01",
+      ip: "10.24.18.42",
+      segment: "VLAN-18 · Identity DMZ",
+      role: "SSO Gateway",
+      state: "isolated",
+      activeConnections: 12,
+      suspiciousFlows: 14,
+    },
+    {
+      id: "node-02",
+      hostname: "dc-core-02.corp.local",
+      ip: "10.24.10.12",
+      segment: "VLAN-10 · Core AD",
+      role: "Domain Controller",
+      state: "at_risk",
+      activeConnections: 318,
+      suspiciousFlows: 9,
+    },
+    {
+      id: "node-03",
+      hostname: "eng-build-runner-04",
+      ip: "10.24.52.19",
+      segment: "VLAN-52 · CI/CD",
+      role: "Build Runner",
+      state: "isolated",
+      activeConnections: 4,
+      suspiciousFlows: 7,
+    },
+    {
+      id: "node-04",
+      hostname: "fin-app-node-07",
+      ip: "10.24.67.203",
+      segment: "VLAN-67 · Finance",
+      role: "App Server",
+      state: "at_risk",
+      activeConnections: 94,
+      suspiciousFlows: 5,
+    },
+    {
+      id: "node-05",
+      hostname: "dmz-bastion-eu-01",
+      ip: "172.16.4.18",
+      segment: "DMZ-04 · Edge",
+      role: "SSH Bastion",
+      state: "healthy",
+      activeConnections: 26,
+      suspiciousFlows: 3,
+    },
+  ],
+};
+
+export const MOCK_NOTIFICATIONS: SocNotification[] = [
+  {
+    id: "notif-1",
+    title: "Critical C2 Beacon Isolated",
+    description:
+      "Investigation Agent recommended micro-segmentation on prod-auth-gw-01 (10.24.18.42).",
+    severity: "critical",
+    timestamp: "2m ago",
+    read: false,
+    route: "/incidents",
+  },
+  {
+    id: "notif-2",
+    title: "Correlated Lateral Movement Chain",
+    description:
+      "Correlation Agent linked 9 SMB/Kerberos alerts targeting dc-core-02.",
+    severity: "high",
+    timestamp: "6m ago",
+    read: false,
+    route: "/investigation",
+  },
+  {
+    id: "notif-3",
+    title: "Threat Intel Feed Synced",
+    description:
+      "1,420 new C2 indicators ingested from MISP & AlienVault OTX.",
+    severity: "low",
+    timestamp: "18m ago",
+    read: true,
+    route: "/agents",
+  },
+];
+
+export const MOCK_AUDIT_LOGS: AuditLogEntry[] = [
+  {
+    id: "AUD-3091",
+    timestamp: "2026-12-03T14:48:40Z",
+    actor: "Investigation Agent",
+    actorType: "agent",
+    action: "Proposed quarantine policy for outbound C2 socket",
+    target: "prod-auth-gw-01 (10.24.18.42)",
+    outcome: "success",
+  },
+  {
+    id: "AUD-3090",
+    timestamp: "2026-12-03T14:44:22Z",
+    actor: "Correlation Agent",
+    actorType: "agent",
+    action: "Escalated multi-stage SMB enumeration cluster",
+    target: "INC-2026-0411",
+    outcome: "warning",
+  },
+  {
+    id: "AUD-3089",
+    timestamp: "2026-12-03T14:38:15Z",
+    actor: "A. Sharma (Tier-3 Analyst)",
+    actorType: "analyst",
+    action: "Approved Kerberos ticket revocation playbook",
+    target: "svc-erp-billing",
+    outcome: "success",
+  },
+  {
+    id: "AUD-3088",
+    timestamp: "2026-12-03T14:29:19Z",
+    actor: "Threat Intelligence Agent",
+    actorType: "agent",
+    action: "Auto-blocked external brute-force subnet",
+    target: "45.142.212.61/32",
+    outcome: "blocked",
+  },
+  {
+    id: "AUD-3087",
+    timestamp: "2026-12-03T14:12:44Z",
+    actor: "Detection Agent",
+    actorType: "agent",
+    action: "Closed verified WAF SQLi probe after signature match",
+    target: "ALT-9837",
+    outcome: "success",
+  },
+];

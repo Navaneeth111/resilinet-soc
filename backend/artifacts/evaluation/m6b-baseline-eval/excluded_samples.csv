@@ -1,0 +1,4 @@
+row_index,capture_file,raw_source_record_id,reason_code,reason_detail,raw_label_if_present
+5,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,192.168.10.50-10.0.1.50-51001-80-6,DUPLICATE_ROW,Duplicate Flow ID '192.168.10.50-10.0.1.50-51001-80-6'.,DDoS
+6,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,192.168.10.99-10.0.1.50-59999-80-6,INVALID_NUMERIC_METRIC,Non-finite or negative metric 'flow bytes/s= NaN'.,BENIGN
+14,Tuesday-WorkingHours-BruteForce.pcap_ISCX.csv,192.168.10.88-10.0.1.50-44299-22-6,MISSING_LABEL,Required 'Label' column is missing or empty.,

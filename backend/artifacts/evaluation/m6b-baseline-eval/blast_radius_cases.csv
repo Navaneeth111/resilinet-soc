@@ -1,0 +1,12 @@
+case_id,description,passed,score,risk_tier,weighted_contribution_sum,warnings_count,details
+BR-01,Deterministic repeatability & weighted contribution summation,True,63.2363,high,63.2362,0,"id=risk-7805d9d850e5b9cb2893, sum=63.2362"
+BR-02,Score bounds verification (0.0 min to 100.0 max),True,100.0,critical,100.0,0,"min=0.0, max=100.0"
+BR-03,Weight sum (!= 1.0) & inverted threshold rejection,True,,,,0,"weight_rejected=True, thresh_rejected=True"
+BR-04,Threshold tier classification boundaries (30 / 60 / 80),True,,,,0,
+BR-05,"Missing graph asset rejection, conservative 0.50 service default & truncation warn",True,43.5,medium,43.5,2,BFS dependency exploration was truncated by traversal bounds; actual blast radius may exceed discovered scope.; Asset 'asset-nosvc' has no linked ServiceNode in graph results; applied conservative unknown-service criticality 0.50 instead of 0.0.
+BR-06,Hop attenuation decreases impact score with distance,True,44.3,medium,44.3,0,hop0=51.50 vs hop3=44.30
+BR-07,Multi-path duplicate node deduplication & attack-path truncation warning,True,59.87,medium,59.87,2,"unique_assets=('asset-db-shared', 'asset-gw')"
+BR-08,Monotonic sensitivity to asset_importance,True,57.5,,,0,"scores=[30.5, 39.5, 48.5, 57.5]"
+BR-09,Monotonic sensitivity to dependency_count,True,62.5,,,0,"scores=[37.5, 45.0, 52.5, 62.5]"
+BR-10,Monotonic sensitivity to service_criticality,True,55.0,,,0,"scores=[32.5, 40.0, 47.5, 55.0]"
+BR-11,Monotonic sensitivity to operational_impact,True,52.5,,,0,"scores=[34.5, 40.5, 46.5, 52.5]"
